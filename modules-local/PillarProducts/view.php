@@ -1,5 +1,5 @@
 <?php
-/* PillarProducts/view.php v7.1 */
+/* PillarProducts/view.php v8.0 */
 declare(strict_types=1);
 
 defined("ABSPATH") || exit();
@@ -15,34 +15,15 @@ if ($ids === []) {
   return;
 }
 $label = $note !== "" ? $note : __("کالاهای مرتبط", "twodt");
-$framed = \TWODT\Modules\HeroPage\Stage::framed();
 ?>
-<?php if ($framed): ?>
 <aside class="pil" aria-label="<?php echo esc_attr($label); ?>">
   <div class="pil__head">
     <span><?php echo esc_html($label); ?></span>
     <?php if ($more !== ""): ?>
-      <a class="pil__more" href="<?php echo esc_url($more); ?>"><?php esc_html_e("مشاهده همه", "twodt"); ?>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></a>
+      <a class="pil__more" href="<?php echo esc_url($more); ?>"><?php esc_html_e("مشاهده همه", "twodt"); ?></a>
     <?php endif; ?>
   </div>
-  <ul class="products p-strip__list f-deal__list" data-scroll-strip="arrows">
-<?php else: ?>
-<aside class="f-deal min-w-0" aria-label="<?php echo esc_attr($label); ?>">
-  <div class="f-deal__box">
-    <div class="f-deal__lock">
-      <div class="f-deal__title"><?php echo esc_html($label); ?></div>
-      <?php if ($more !== ""): ?>
-        <a class="f-deal__more" href="<?php echo esc_url($more); ?>">
-          <?php esc_html_e("مشاهده همه", "twodt"); ?>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg>
-        </a>
-      <?php endif; ?>
-    </div>
-    <div class="f-deal__body">
-      <div class="f-deal__panel">
-        <ul class="products p-strip__list f-deal__list" data-scroll-strip="arrows">
-<?php endif; ?>
+  <ul class="products p-strip__list" data-scroll-strip="arrows">
           <?php
           global $post, $product;
           $keep_post = $post;
@@ -66,12 +47,5 @@ $framed = \TWODT\Modules\HeroPage\Stage::framed();
           $product = $keep_product;
           wp_reset_postdata();
           ?>
-        </ul>
-<?php if ($framed): ?>
+  </ul>
 </aside>
-<?php else: ?>
-      </div>
-    </div>
-  </div>
-</aside>
-<?php endif; ?>
