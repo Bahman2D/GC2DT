@@ -1,18 +1,16 @@
 <?php
-/* PillarProducts/view-layout.php v2.0 */
+/* PillarProducts/view-layout.php v2.1 */
 declare(strict_types=1);
 defined("ABSPATH") || exit();
 
 use TWODT\Helpers\Modules as Mod;
 use TWODT\Modules\Layout\Logic as LayoutLogic;
 
-$framed = \TWODT\Modules\HeroPage\Stage::framed();
-
 ob_start();
 get_header();
 Mod::part("HeroPage/view");
 ?>
-<main class="m page-layout<?php echo $framed ? " page-layout--article" : " mx-auto pb-3 px-3 lg:max-w-225 md:px-5 2xl:max-w-full"; ?>">
+<main class="m page-layout page-layout--article">
   <?php Mod::part("Breadcrumbs/view"); ?>
   <?php do_action("twodt/layout/slot", "top", (int) get_queried_object_id(), "pillar-shop"); ?>
 
@@ -28,7 +26,6 @@ Mod::part("HeroPage/view");
 
         <?php do_action("twodt/layout/slot", "before_content", (int) get_the_ID(), "pillar-shop"); ?>
 
-        <?php if ($framed) : ?>
         <div class="c-m prose-surface pil-body">
           <?php
           ob_start();
@@ -42,11 +39,6 @@ Mod::part("HeroPage/view");
           }
           ?>
         </div>
-        <?php else : ?>
-        <div class="c-m px-3 prose text-justify bg-(--bg-secondary) rounded-lg border border-(--border-light) md:px-5">
-          <?php the_content(); ?>
-        </div>
-        <?php endif; ?>
 
         <?php if (LayoutLogic::has_buy()) : ?>
           <?php Mod::part("Buy/view"); ?>
