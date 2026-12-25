@@ -1,5 +1,5 @@
 <?php
-/* PillarProducts/Logic.php v3.6 */
+/* PillarProducts/Logic.php v3.7 */
 declare(strict_types=1);
 
 namespace TWODT\Modules\PillarProducts;
@@ -158,6 +158,7 @@ final class Logic
     if (!class_exists(\TWODT\Modules\Shop\Filters::class)) {
       return $ids;
     }
+    \TWODT\Modules\Shop\Tile::warm_ids($ids);
     $products = array_values(array_filter(array_map("wc_get_product", $ids)));
 
     return array_map(
