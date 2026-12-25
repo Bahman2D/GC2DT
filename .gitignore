@@ -71,3 +71,4 @@ audit-render.js
 check-content.php
 check-render.js
 check-guards.php
+*.min.js
